@@ -6,7 +6,7 @@ static juce::AudioProcessorValueTreeState::ParameterLayout layout()
     juce::AudioProcessorValueTreeState::ParameterLayout l;
     for (int i = 0; i < NUM; ++i)
         l.add (std::make_unique<juce::AudioParameterFloat> (juce::ParameterID { info[i].id, 1 }, info[i].id,
-            juce::NormalisableRange<float> (info[i].lo, info[i].hi, (i == SPEED || i >= NON) ? 1.0f : 0.0f), info[i].def));
+            juce::NormalisableRange<float> (info[i].lo, info[i].hi, (i == SPEED || (i >= NON && i <= TON)) ? 1.0f : 0.0f), info[i].def));
     return l;
 }
 
@@ -81,7 +81,7 @@ void IronProcessor::processBlock (juce::AudioBuffer<float>& full, juce::MidiBuff
                 float p = (std::tanh (drive * x[c] + 0.1f) - std::tanh (0.1f)) / comp;
                 for (int f = 0; f < 3; ++f) p = filters[c][f].processSingleSampleRaw (p);
                 p *= juce::Decibels::decibelsToGain (value[TRIM]);
-                x[c] += value[NON] * (p - x[c]);
+                x[c] += value[NON] * value[PMIX] * (p - x[c]); // mezcla paralela del previo
             }
 
             // Compresor óptico: ataque lento y liberación en dos etapas con memoria

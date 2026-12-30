@@ -3,12 +3,13 @@
 #include <juce_dsp/juce_dsp.h>
 
 struct ParamInfo { const char* id; float lo, hi, def; };
-enum { IN, NGAIN, TRIM, HIGH, MID, LOW, PEAK, CGAIN, SPEED, WOW, SAT, OUT, NON, CON, TON, NUM };
+enum { IN, NGAIN, TRIM, HIGH, MID, LOW, PEAK, CGAIN, SPEED, WOW, SAT, OUT, NON, CON, TON, PMIX, NUM };
 inline const ParamInfo info[NUM] {
     { "input", -24, 24, 0 }, { "preGain", -20, 70, 0 }, { "trim", -18, 18, 0 }, { "high", -12, 12, 0 },
     { "mid", -12, 12, 0 }, { "low", -12, 12, 0 }, { "peak", 0, 10, 3 }, { "compGain", 0, 10, 1 },
     { "speed", 0, 1, 0 }, { "wow", 0, 1, 0.15f }, { "tapeSat", 0, 1, 0.3f }, { "output", -24, 24, 0 },
-    { "preOn", 0, 1, 1 }, { "compOn", 0, 1, 1 }, { "tapeOn", 0, 1, 1 } };
+    { "preOn", 0, 1, 1 }, { "compOn", 0, 1, 1 }, { "tapeOn", 0, 1, 1 },
+    { "preMix", 0, 1, 1 } };
 
 class IronProcessor : public juce::AudioProcessor
 {

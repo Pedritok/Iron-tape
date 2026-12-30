@@ -15,6 +15,8 @@ struct Panel : juce::Component, private juce::Timer
     void mouseUp (const juce::MouseEvent&) override;
     void timerCallback() override;
     void preset (int);
+    void drawStatic (juce::Graphics&);
+    juce::Image cache;
 
     IronProcessor& iron;
     IronLook look;
